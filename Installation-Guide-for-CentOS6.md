@@ -94,7 +94,7 @@ Create postgres user with random password.
 ```bash
 u=policynet
 p=`< /dev/urandom tr -dc _A-Z-a-z-0-9 | head -c${1:-32};echo;`
-md5_hash=`echo -n md5;echo -n $u$p | md5sum | cut -d' ' -f1`
+md5_hash=`echo -n md5;echo -n $p$u | md5sum | cut -d' ' -f1`
 su - -c "psql -c \"CREATE USER $u PASSWORD '$md5_hash'\"" postgres
 ```
 Create postgres database
