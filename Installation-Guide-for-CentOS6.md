@@ -123,7 +123,7 @@ module.exports = {
     neo4j_url   : 'http://localhost:7474',
     elastic_host: 'localhost:9200',
     sunlightapi : {
-        api_key: "0ad19ad186824ceda209d81f84cfd1a4", // Please request your very own api key
+        api_key: "#####################################", // Please request your very own api key
         url: "http://congress.api.sunlightfoundation.com",
         bill_search: "/bills/search",
         bill_get: "/bills"
