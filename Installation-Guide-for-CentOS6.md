@@ -74,8 +74,7 @@ Start Neo4J
 # install Elastic
 Elastic can also be memory hungry. You should optimize the `ES_HEAP_SIZE` for your system configuration. See Elastic's [documentation](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html "elastic documentation") for more details.
 ```bash
-wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/rpm/elasticsearch/2.3.3/elasticsearch-2.3.3.rpm
-rpm -Uvh elasticsearch-2.3.3.rpm
+yum -y install https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/rpm/elasticsearch/2.3.3/elasticsearch-2.3.3.rpm
 cp /etc/elasticsearch/elasticsearch.yml /etc/elasticsearch/elasticsearch.yml.rpmsave
 cat << EOF > /etc/elasticsearch/elasticsearch.yml
 cluster.name: es_cluster
@@ -93,13 +92,13 @@ service elasticsearch start
 Install `PostgreSQL` v9.4+, instead of the v8.4 included in the default CentOS repository. Here the authentication method is changed from `ident` to `trust`. See PostgreSQL's [documentation](https://www.postgresql.org/docs/9.4/static/auth-methods.html "PostgreSQL documentation") for more details.
 ```bash
 echo exclude=postgresql* >> /etc/yum.repos.d/CentOS-Base.repo
-rpm -Uvh http://yum.postgresql.org/9.4/redhat/rhel-6-x86_64/pgdg-centos94-9.4-1.noarch.rpm
-yum -y install postgresql94-server postgresql94-contrib postgresql-devel
+yum -y install http://yum.postgresql.org/9.5/redhat/rhel-7-x86_64/pgdg-redhat95-9.5-2.noarch.rpm
+yum -y install postgresql95-server postgresql95-contrib postgresql-devel
 sed -i "s|host    all             all             127.0.0.1/32            ident|host    all             all             127.0.0.1/32            trust|" /var/lib/pgsql/9.4/data/pg_hba.conf
 sed -i "s|host    all             all             ::1/128                 ident|host    all             all             ::1/128                 trust|" /var/lib/pgsql/9.4/data/pg_hba.conf
-service postgresql-9.4 initdb
-chkconfig postgresql-9.4 on
-service postgresql-9.4 start
+service postgresql-9.5 initdb
+chkconfig postgresql-9.5 on
+service postgresql-9.5 start
 ```
 Create postgres user with random password.
 ```bash
