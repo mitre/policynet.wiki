@@ -41,6 +41,17 @@ python2.7 -m ensurepip
 pip install --upgrade pip
 pip install virtualenv
 ```
+Alternatively, use `python` v3.5.
+```bash
+wget https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tgz
+tar -xf Python-3.5.2.tgz
+cd Python-3.5.2.tgz
+./configure
+make && make install
+python3.5 -m ensurepip
+pip install --upgrade pip
+pip install virtualenv
+```
 
 # install Neo4J
 Neo4J can be memory hungry. You should optimize the `dbms.memory.heap.initial_size` and `dbms.memory.heap.max_size` for your system configuration. See Neo4J's [operations manual](https://neo4j.com/docs/operations-manual/current "neo4j operations manual") for more details. The configuration here assumes the system is dedicated to the PolicyNet application and its databases and has 24GB of RAM.
