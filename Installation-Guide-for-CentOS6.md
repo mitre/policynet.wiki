@@ -89,14 +89,13 @@ chkconfig elasticsearch on
 service elasticsearch start
 ```
 # install PostgreSQL
-Install `PostgreSQL` v9.4+, instead of the v8.4 included in the default CentOS repository. Here the authentication method is changed from `ident` to `trust`. See PostgreSQL's [documentation](https://www.postgresql.org/docs/9.4/static/auth-methods.html "PostgreSQL documentation") for more details.
+Install `PostgreSQL` v9.4+, instead of the v8.4 included in the default CentOS repository. Here the authentication method is changed from `ident` to `md5`. See PostgreSQL's [documentation](https://www.postgresql.org/docs/9.4/static/auth-methods.html "PostgreSQL documentation") for more details.
 ```bash
 echo exclude=postgresql* >> /etc/yum.repos.d/CentOS-Base.repo
 yum -y install http://yum.postgresql.org/9.5/redhat/rhel-7-x86_64/pgdg-redhat95-9.5-2.noarch.rpm
 yum -y install postgresql95-server postgresql95-contrib postgresql95-devel postgresql95
 service postgresql-9.5 initdb
-sed -i "s|host    all             all             127.0.0.1/32            ident|host    all             all             127.0.0.1/32            trust|" /var/lib/pgsql/9.5/data/pg_hba.conf
-sed -i "s|host    all             all             ::1/128                 ident|host    all             all             ::1/128                 trust|" /var/lib/pgsql/9.5/data/pg_hba.conf
+sed -i "s|host    all             all             127.0.0.1/32            ident|host    all             all             127.0.0.1/32            md5|" /var/lib/pgsql/9.5/data/pg_hba.conf
 chkconfig postgresql-9.5 on
 service postgresql-9.5 start
 ```
